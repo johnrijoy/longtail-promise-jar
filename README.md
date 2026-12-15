@@ -10,10 +10,10 @@
 | **Try it, no key or wallet** | `cd web && npm install && npm run build && npm start` → http://localhost:3000 → **Try a sample wallet** (made-up data, labelled) |
 | **Your own wallet** | paste any Solana address (needs a CoinGecko key in `.env`) |
 | **The escrow program** | [`programs/promise_jar/src/lib.rs`](programs/promise_jar/src/lib.rs): 8 instructions, stake in a PDA, 48 h dispute window |
-| **Tests** | `cd web && npm test` (27 tests: rules, jar, keeper, cards, data); program tests in [`tests/promise_jar.test.ts`](tests/promise_jar.test.ts) (10 tests on a local validator: **pass**) |
-| **Devnet program / live promise** | Program [`7GZuaHF3RGkQvMCkXGD9SCqJFoWf1YEU4psf9toxT2Y1`](https://explorer.solana.com/address/7GZuaHF3RGkQvMCkXGD9SCqJFoWf1YEU4psf9toxT2Y1?cluster=devnet) (10 program tests pass on a local validator). The app's **Live jars on devnet** panel reads it directly. Live promise: _pending, see [docs/LIVE_PROMISE.md](docs/LIVE_PROMISE.md) (Plan B)_ |
+| **Tests** | `cd web && npm test` (30 tests: rules, jar, keeper, cards, data, devnet decoding); program tests in [`tests/promise_jar.test.ts`](tests/promise_jar.test.ts) (10 tests on a local validator: **pass**) |
+| **Devnet program** | Program [`7GZuaHF3RGkQvMCkXGD9SCqJFoWf1YEU4psf9toxT2Y1`](https://explorer.solana.com/address/7GZuaHF3RGkQvMCkXGD9SCqJFoWf1YEU4psf9toxT2Y1?cluster=devnet) (10 program tests pass on a local validator). The app's **Live jars on devnet** panel reads it directly. **No real jar has been made on devnet yet**: the program's only transaction is its deploy, so the panel shows an empty jar list. Every jar a judge makes in the app is simulated (labelled). |
 
-> Work in progress (Dec 12). The receipts, the rules, the keeper and the whole promise flow run today against a **simulated jar** that applies the program's exact rules. The program itself is deployed on devnet and tested; the jar CLI (`npm run jar`) talks to it, and the web app's wallet transactions come next. The plan is in [docs/PLAN.md](docs/PLAN.md).
+> **Status at submission (Dec 15):** the receipts, the rules, the keeper and the whole promise flow run in the browser against a **simulated jar** that applies the deployed program's exact rules. The program itself is deployed on devnet and tested; the jar CLI (`npm run jar`) talks to it. The web app does **not** sign wallet transactions yet, and no live promise was made before the deadline. The plan is in [docs/PLAN.md](docs/PLAN.md).
 
 **Try it with no API key:** `cd web && npm install && npm run build && npm start`, open http://localhost:3000, then click **Try a sample wallet**. The sample wallet is **made up**: its trades and pools don't exist, and every screen says so.
 
@@ -92,7 +92,7 @@ npm install && npm run test:program      # 10 program tests (about 35 checks) on
 bash scripts/wsl-deploy.sh               # deploy to devnet; writes NEXT_PUBLIC_PROGRAM_ID to .env
 ```
 
-**Devnet jar CLI** (`npm run jar -- …` from the project root): `promise`, `create`, `accept`, `status`, `check` (the keeper; `--send` to act), `settle-kept`, `settle-broken`, `dispute`, `cancel`. Also `fund` (at most 0.1 devnet SOL, for a witness's fees). It runs on devnet only, never creates keys, and checks the promise record against the on-chain `rule_hash`. Keys for the live promise come from a separate script, `npm run demo-keys`, which makes devnet-only witness and keeper keys in `.data/keys/` (git-ignored) and never overwrites them. See [docs/LIVE_PROMISE.md](docs/LIVE_PROMISE.md).
+**Devnet jar CLI** (`npm run jar -- …` from the project root): `promise`, `create`, `accept`, `status`, `check` (the keeper; `--send` to act), `settle-kept`, `settle-broken`, `dispute`, `cancel`. Also `fund` (at most 0.1 devnet SOL, for a witness's fees). It runs on devnet only, never creates keys, and checks the promise record against the on-chain `rule_hash`. Keys for a live promise (none made yet) come from a separate script, `npm run demo-keys`, which makes devnet-only witness and keeper keys in `.data/keys/` (git-ignored) and never overwrites them. See [docs/LIVE_PROMISE.md](docs/LIVE_PROMISE.md).
 
 ## Project tracking
 - [Plan](docs/PLAN.md)

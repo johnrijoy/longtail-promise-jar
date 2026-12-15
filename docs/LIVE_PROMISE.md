@@ -1,6 +1,9 @@
 # The live promise
 
-## Status (Dec 13, 15:00 UTC): Plan A missed its cutoff; use Plan B below
+## Status (Dec 15): dropped. No live promise was made
+Plan B's last cut-off passed without the approvals it needed, so **no real jar exists on devnet** at submission. The program's only transaction is its deploy. The runbook below is kept for after the hackathon.
+
+## Earlier status (Dec 13, 15:00 UTC): Plan A missed its cutoff
 Plan A (a 2-day promise on the user's own wallet, made by Dec 13 12:00 UTC) didn't happen: the user's inputs didn't arrive in time. **Plan B** keeps a real, settled jar on devnet before the deadline, shown in the app's "Live jars on devnet" panel and on camera.
 
 **Nothing below has been run.** It needs the user's approval for each of:

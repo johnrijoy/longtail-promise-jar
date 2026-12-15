@@ -111,7 +111,7 @@ export default function Home() {
 
       <footer className="foot">
         Devnet only: stakes are test money. The jar program is live on devnet; promises made on this page are{" "}
-        <b>simulated</b> with its exact rules, and real jars are listed above.
+        <b>simulated</b> with its exact rules, and any real jars on devnet are listed above.
         {PROGRAM_ID && (
           <>
             {" "}Program:{" "}

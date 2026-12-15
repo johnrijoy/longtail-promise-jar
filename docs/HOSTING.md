@@ -23,10 +23,23 @@ Only the files git would commit (`git ls-files --others --exclude-standard`, 77 
 | `COINGECKO_API_KEY` | **leave unset** | Setting it (with `DEMO_MODE=live`) would let any visitor spend the Analyst quota. Only do that if the user decides to |
 
 ## One step, once the user approves
-**Option 1: from the public GitHub repo.** This needs the push approval first.
-1. vercel.com → Add New → Project → import the repo.
-2. **Root Directory: `web`**. Framework: Next.js, detected.
-3. Add the variables above, then Deploy.
+**Option 1: from the public GitHub repo** (https://github.com/johnrijoy/longtail-promise-jar). The user logs in to Vercel themselves.
+1. Go to https://vercel.com/new and sign in (Continue with GitHub).
+2. Under **Import Git Repository**, find `longtail-promise-jar` and click **Import**. If it isn't listed, click **Adjust GitHub App Permissions** and allow that repo.
+3. **Project Name:** `longtail-promise-jar` (this becomes `longtail-promise-jar.vercel.app` if free).
+4. **Root Directory:** click **Edit**, pick `web`, then **Continue**. The Framework Preset then shows **Next.js**. Leave the Build and Output settings at their defaults.
+5. Open **Environment Variables** and add exactly two:
+   - `DEMO_MODE` = `cached`
+   - `NEXT_PUBLIC_PROGRAM_ID` = `7GZuaHF3RGkQvMCkXGD9SCqJFoWf1YEU4psf9toxT2Y1`
+
+   Add **no** `COINGECKO_API_KEY`, and never a `NEXT_PUBLIC_` variable holding a key. The program ID is public on-chain data.
+6. Click **Deploy** and wait about 1–2 min.
+7. Check the URL:
+   - The home page loads.
+   - **Try a sample wallet (made-up data)** shows receipt cards.
+   - **Live jars on devnet** says "No promise has been made on devnet yet".
+   - The footer shows the program link.
+8. Paste the URL into the README's **Live demo** field (replacing _TBD_) and into the Earn submission.
 
 **Option 2: from this folder, without GitHub.** This needs a Vercel login, which the user does themselves.
 ```bash

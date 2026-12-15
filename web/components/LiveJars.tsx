@@ -77,6 +77,8 @@ export function LiveJars() {
                 <p className="note">
                   A jar only exists while a promise is running. When it settles, the program pays the stake out and
                   closes the account, so a finished promise lives on in the transactions below.
+                  {view.recent.every((t) => t.instructions.length === 0) &&
+                    " No promise has been made on devnet yet: the program's only transactions so far are its deploy. Promises made on this page are simulated."}
                 </p>
               </div>
             </div>
