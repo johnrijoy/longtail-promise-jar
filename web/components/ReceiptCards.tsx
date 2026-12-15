@@ -5,6 +5,9 @@ import type { PromiseRule } from "@/lib/rules";
 import { ShowApi } from "./ShowApi";
 import { fmtTime, TradeLink } from "./TradeLink";
 
+const fmtDay = (t: number | string) =>
+  new Date(typeof t === "number" ? t * 1000 : t).toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+
 export function ReceiptCards({ r, onPromise }: { r: ReceiptsResponse; onPromise: (rule: PromiseRule) => void }) {
   const tradesSrc = r.sources.filter((s) => s.endpoint.includes("/trades"));
   const poolSrc = (addr: string) => r.sources.filter((s) => s.endpoint.endsWith(`/pools/${addr}`));
@@ -13,77 +16,89 @@ export function ReceiptCards({ r, onPromise }: { r: ReceiptsResponse; onPromise:
 
   return (
     <section>
-      <p>
-        {r.sample && <span className="label sample">Sample data (made up)</span>} {r.tradeCount} recent trades
+      <p className="meta">
+        {r.sample && <span className="label sample">Sample data (made up)</span>} {r.tradeCount} trades
         {r.window && (
           <>
-            {" "}from {fmtTime(r.window.from)} to {fmtTime(r.window.to)}
+            {" "}· {fmtDay(r.window.from)} – {fmtDay(r.window.to)}
           </>
         )}
-        .
       </p>
 
       <div className="cards">
-        <div className="card good">
+        <div className="card receipt good">
           <h3>Best early catch</h3>
           {ec ? (
-            <p>
-              You bought <b>{ec.poolName}</b>
-              {ec.ageHoursAtBuy !== null && <> {ec.ageHoursAtBuy.toFixed(1)} h after its pool opened</>}. It&apos;s{" "}
-              <b>up {Math.round(ec.changePct)}%</b> since. <small>{fmtTime(ec.trade.time)}</small>{" "}
-              <TradeLink trade={ec.trade} sample={r.sample} />
-            </p>
+            <>
+              <p className="big-num ok">+{Math.round(ec.changePct)}%</p>
+              <p>
+                <b>{ec.poolName}</b>
+                {ec.ageHoursAtBuy !== null && <>, bought {ec.ageHoursAtBuy.toFixed(1)} h after launch</>}
+              </p>
+              <p className="small-line">
+                {fmtTime(ec.trade.time)} <TradeLink trade={ec.trade} sample={r.sample} />
+              </p>
+            </>
           ) : (
-            <p>No buy in this window is up since (for the pools we checked).</p>
+            <p>No buy in this window is up since.</p>
           )}
           <ShowApi sources={ec ? [...tradesSrc, ...poolSrc(ec.trade.poolAddress)] : tradesSrc} />
         </div>
 
-        <div className="card bad-card">
-          <h3>Costliest pattern</h3>
+        <div className="card receipt bad-card">
+          <h3>Costliest habit</h3>
           {p ? (
             <>
+              <p className="big-num bad">
+                {p.caughtByRule} of {p.losingBuys}
+              </p>
               <p>
-                <b>
-                  {p.caughtByRule} of your {p.losingBuys} losing buys
-                </b>{" "}
-                would have been stopped by one promise: <b>&ldquo;{p.ruleText}&rdquo;</b>. Roughly $
-                {p.estLossUsd.toFixed(0)} lost on them so far.
+                losing buys broke <b>&ldquo;{p.ruleText}&rdquo;</b>
+              </p>
+              <p className="total">
+                <span>Lost so far</span>
+                <b>≈ ${p.estLossUsd.toFixed(0)}</b>
               </p>
               <button onClick={() => onPromise(p.rule)}>Promise it: {p.ruleText}</button>
             </>
           ) : (
-            <p>No losing buys found in this window (for the pools we checked).</p>
+            <p>No losing buys found in this window.</p>
           )}
           <ShowApi sources={p ? [...tradesSrc, ...p.examples.flatMap((v) => poolSrc(v.trade.poolAddress))] : tradesSrc} />
         </div>
       </div>
 
-      <h2>
-        <span className="label">Replay</span> If you had promised this before these trades…
+      <h2 className="replay-h">
+        <span className="label">Replay</span> If you&apos;d promised before these trades…
       </h2>
-      {r.replay.map(({ rule, text, violations }) => {
-        const first = violations.reduce<(typeof violations)[number] | null>(
-          (a, b) => (!a || b.trade.time < a.trade.time ? b : a),
-          null,
-        );
-        return (
-          <div className="card replay" key={rule.id}>
-            <h3>&ldquo;{text}&rdquo;</h3>
-            {first ? (
-              <p className="bad">
-                Broken {violations.length} time{violations.length > 1 ? "s" : ""}. First: {fmtTime(first.trade.time)},{" "}
-                {first.detail}. <TradeLink trade={first.trade} sample={r.sample} />
-              </p>
-            ) : (
-              <p className="ok">Kept. No trade broke it.</p>
-            )}
-            <button className="secondary small" onClick={() => onPromise(rule)}>
-              Make this promise
-            </button>
-          </div>
-        );
-      })}
+      <div className="scoreboard">
+        {r.replay.map(({ rule, text, violations }) => {
+          const first = violations.reduce<(typeof violations)[number] | null>(
+            (a, b) => (!a || b.trade.time < a.trade.time ? b : a),
+            null,
+          );
+          return (
+            <div className="score-row" key={rule.id}>
+              <div className={`score ${first ? "bad" : "ok"}`}>{first ? `×${violations.length}` : "✓"}</div>
+              <div className="score-text">
+                <b>&ldquo;{text}&rdquo;</b>
+                <small>
+                  {first ? (
+                    <>
+                      broken · first {fmtDay(first.trade.time)} <TradeLink trade={first.trade} sample={r.sample} />
+                    </>
+                  ) : (
+                    "kept: no trade broke it"
+                  )}
+                </small>
+              </div>
+              <button className="secondary small" onClick={() => onPromise(rule)}>
+                Make this promise
+              </button>
+            </div>
+          );
+        })}
+      </div>
       {r.poolsChecked < r.poolsTotal && (
         <p className="label">
           Pool data checked for {r.poolsChecked} of {r.poolsTotal} pools (credit budget); the rest are never counted

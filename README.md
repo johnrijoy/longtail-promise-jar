@@ -28,9 +28,9 @@
 Every replay of past trades is labelled **Replay**. No private person's wallet is featured.
 
 ## Screenshots
-The receipts, promise and jar screens use the **made-up** sample wallet and the simulated jar, both labelled in the app. The "Live jars on devnet" panel on the home screen is real: it reads the program on devnet.
+The receipts, promise and jar screens use the **made-up** sample wallet and the simulated jar, both labelled in the app. The dark "Live jars on devnet" panel is real: it reads the program on devnet. (UI redesigned on Dec 15: same logic, fewer words.)
 
-| Home | Receipts and "Show the API" |
+| Home | Receipts (paper receipts) and the replay scoreboard |
 |---|---|
 | ![Home, with the live devnet panel](docs/screenshots/1-home.jpg) | ![Receipt cards](docs/screenshots/2-receipts.jpg) |
 | **The promise** | **The jar tips (Replay, simulated jar)** |

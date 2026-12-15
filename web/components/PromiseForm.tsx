@@ -145,8 +145,7 @@ export function PromiseForm({
       {error && <p className="error">{error}</p>}
       <button>Lock the stake in the jar</button>
       <p className="note">
-        This makes a <b>simulated jar</b> in your browser that follows the devnet program&apos;s exact rules. No wallet
-        is needed and no money moves. Real jars on devnet are listed under &ldquo;Live jars on devnet&rdquo;.
+        A <b>simulated jar</b> with the devnet program&apos;s exact rules. No wallet needed, no money moves.
       </p>
     </form>
   );

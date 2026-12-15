@@ -3,6 +3,7 @@
 // -> make a promise -> a simulated jar with the program's rules; real devnet jars are listed read-only.
 import { useRef, useState } from "react";
 import { Attribution } from "@/components/Attribution";
+import { JarArt } from "@/components/JarArt";
 import { JarView } from "@/components/JarView";
 import { LiveJars } from "@/components/LiveJars";
 import { PromiseForm, type Made } from "@/components/PromiseForm";
@@ -47,43 +48,59 @@ export default function Home() {
 
   return (
     <main>
-      <h1>Promise Jar</h1>
-      <p className="lede">
-        A promise to a friend, enforced by your real trades. Lock a little SOL in a jar; CoinGecko checks your wallet.
-        Break it, and your friend gets the jar.
-      </p>
-
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          look(address);
-        }}
-      >
-        <input
-          placeholder="Paste any Solana wallet address"
-          value={address}
-          onChange={(e) => setAddress(e.target.value)}
-          aria-label="Solana wallet address"
-        />
-        <button disabled={loading || !address.trim()}>{loading ? "Reading…" : "Show my receipts"}</button>
-      </form>
-      <button className="secondary" disabled={loading} onClick={() => look(SAMPLE_WALLET)}>
-        Try a sample wallet (made-up data)
-      </button>
+      <header className="hero">
+        <div className="hero-copy">
+          <p className="eyebrow">Promise Jar · Solana devnet</p>
+          <h1>
+            Break a promise,
+            <br />
+            <span className="hl">lose the jar.</span>
+          </h1>
+          <p className="lede">Your real trades are the referee. Your friend gets the jar.</p>
+          <button className="big" disabled={loading} onClick={() => look(SAMPLE_WALLET)}>
+            Try a sample wallet (made-up data)
+          </button>
+          <form
+            className="addr"
+            onSubmit={(e) => {
+              e.preventDefault();
+              look(address);
+            }}
+          >
+            <input
+              placeholder="…or paste any Solana wallet"
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              aria-label="Solana wallet address"
+            />
+            <button className="secondary" disabled={loading || !address.trim()}>
+              {loading ? "Reading…" : "Show my receipts"}
+            </button>
+          </form>
+        </div>
+        <div className="hero-jar" aria-hidden="true">
+          <JarArt state="Active" />
+          <span className="tag tag-a">your stake</span>
+          <span className="tag tag-b">your friend</span>
+        </div>
+      </header>
 
       {!result && !loading && (
         <ol className="how">
           <li>
-            <b>Your receipts.</b> Paste a wallet. See your best early catch and the one habit behind most of your
-            losing buys.
+            <span className="ico">🧾</span>
+            <b>Receipts</b>
+            <small>your worst habit, from your trades</small>
           </li>
           <li>
-            <b>One promise.</b> Pick a rule your wallet can be checked on, put a small stake in a jar, and name a friend
-            as witness.
+            <span className="ico">🤝</span>
+            <b>Promise</b>
+            <small>one rule, a stake, a friend</small>
           </li>
           <li>
-            <b>The jar.</b> Break it and the keeper shows the exact trade: your friend gets the jar. Keep it and the stake
-            comes back.
+            <span className="ico">🫙</span>
+            <b>Jar</b>
+            <small>break it and it tips to them</small>
           </li>
         </ol>
       )}
@@ -110,8 +127,8 @@ export default function Home() {
       {PROGRAM_ID && <LiveJars />}
 
       <footer className="foot">
-        Devnet only: stakes are test money. The jar program is live on devnet; promises made on this page are{" "}
-        <b>simulated</b> with its exact rules, and any real jars on devnet are listed above.
+        Devnet only · stakes are test money · jars made on this page are <b>simulated</b> with the program&apos;s exact
+        rules.
         {PROGRAM_ID && (
           <>
             {" "}Program:{" "}

@@ -94,7 +94,9 @@ export function JarView({ made, onReset }: { made: Made; onReset: () => void }) 
       </ol>
 
       <div className="jar-hero">
-        <JarArt state={art} />
+        <div className="jar-stage">
+          <JarArt state={art} />
+        </div>
         <div>
           <h2 className={jar.state === "Closed" ? (jar.payout?.to === "witness" ? "bad" : "ok") : ""}>{headline}</h2>
           <p className="promise-line">&ldquo;{text}&rdquo;</p>
@@ -137,7 +139,7 @@ export function JarView({ made, onReset }: { made: Made; onReset: () => void }) 
           <button disabled={busy} onClick={runKeeper}>
             {busy ? "Checking your trades…" : "Check my trades now"}
           </button>{" "}
-          <small>The keeper reads the watched wallet&apos;s trades from CoinGecko.</small>
+          <small>The keeper reads the trades from CoinGecko.</small>
           {decision && (
             <div className="decision">
               {decision.action === "report_broken" ? (
@@ -210,7 +212,7 @@ export function JarView({ made, onReset }: { made: Made; onReset: () => void }) 
 
       <details className="demo-clock">
         <summary>
-          Demo clock: {fmtTime(clock)} <small>(simulated time, so you can see the whole promise in a minute)</small>
+          Demo clock: {fmtTime(clock)} <small>(simulated time)</small>
         </summary>
         <div className="row">
           <button className="secondary small" onClick={() => advance(clock + 86400)}>
