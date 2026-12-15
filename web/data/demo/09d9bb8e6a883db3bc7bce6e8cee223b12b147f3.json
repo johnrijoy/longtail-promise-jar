@@ -1,0 +1,40 @@
+{
+ "endpoint": "/onchain/networks/solana/pools/ZuRQkPBthm6reNAmt4DVbyjU5cwVihkCaHMvCvD95X1K",
+ "fetchedAt": "2026-12-11T09:00:00.000Z",
+ "sample": true,
+ "note": "MADE-UP sample data",
+ "data": {
+  "data": {
+   "id": "solana_ZuRQkPBthm6reNAmt4DVbyjU5cwVihkCaHMvCvD95X1K",
+   "type": "pool",
+   "attributes": {
+    "address": "ZuRQkPBthm6reNAmt4DVbyjU5cwVihkCaHMvCvD95X1K",
+    "name": "TIDE / SOL",
+    "pool_created_at": "2026-03-15T00:00:00Z",
+    "reserve_in_usd": "25000",
+    "base_token_price_usd": "0.46",
+    "quote_token_price_usd": "180"
+   },
+   "relationships": {
+    "base_token": {
+     "data": {
+      "id": "solana_NGcTzsDRMfKp1s3AtGzqyhByqvyJwE5f17q8vsgVQncR",
+      "type": "token"
+     }
+    },
+    "quote_token": {
+     "data": {
+      "id": "solana_So11111111111111111111111111111111111111112",
+      "type": "token"
+     }
+    },
+    "dex": {
+     "data": {
+      "id": "orca",
+      "type": "dex"
+     }
+    }
+   }
+  }
+ }
+}

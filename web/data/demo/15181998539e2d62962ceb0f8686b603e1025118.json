@@ -1,0 +1,40 @@
+{
+ "endpoint": "/onchain/networks/solana/pools/m2Lm9HgMBdTSsj44YV3dwnyUfQKpMVF1y1U2tcNa1289",
+ "fetchedAt": "2026-12-11T09:00:00.000Z",
+ "sample": true,
+ "note": "MADE-UP sample data",
+ "data": {
+  "data": {
+   "id": "solana_m2Lm9HgMBdTSsj44YV3dwnyUfQKpMVF1y1U2tcNa1289",
+   "type": "pool",
+   "attributes": {
+    "address": "m2Lm9HgMBdTSsj44YV3dwnyUfQKpMVF1y1U2tcNa1289",
+    "name": "RAFT / SOL",
+    "pool_created_at": "2026-11-29T14:00:00Z",
+    "reserve_in_usd": "25000",
+    "base_token_price_usd": "0.0001",
+    "quote_token_price_usd": "180"
+   },
+   "relationships": {
+    "base_token": {
+     "data": {
+      "id": "solana_oN4r8YeyiPVDHwQsK33PR9JF6evaRWmZG1TVK4mEBB16",
+      "type": "token"
+     }
+    },
+    "quote_token": {
+     "data": {
+      "id": "solana_So11111111111111111111111111111111111111112",
+      "type": "token"
+     }
+    },
+    "dex": {
+     "data": {
+      "id": "pump-fun",
+      "type": "dex"
+     }
+    }
+   }
+  }
+ }
+}

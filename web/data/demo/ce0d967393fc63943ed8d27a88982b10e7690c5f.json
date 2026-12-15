@@ -1,0 +1,40 @@
+{
+ "endpoint": "/onchain/networks/solana/pools/6Fk6kejHp7Fwp9zxFWSaMPUFDwmh64D99DTbepVgNWQL",
+ "fetchedAt": "2026-12-11T09:00:00.000Z",
+ "sample": true,
+ "note": "MADE-UP sample data",
+ "data": {
+  "data": {
+   "id": "solana_6Fk6kejHp7Fwp9zxFWSaMPUFDwmh64D99DTbepVgNWQL",
+   "type": "pool",
+   "attributes": {
+    "address": "6Fk6kejHp7Fwp9zxFWSaMPUFDwmh64D99DTbepVgNWQL",
+    "name": "KIWI / USDC",
+    "pool_created_at": "2026-12-03T18:45:00Z",
+    "reserve_in_usd": "25000",
+    "base_token_price_usd": "0.031",
+    "quote_token_price_usd": "1"
+   },
+   "relationships": {
+    "base_token": {
+     "data": {
+      "id": "solana_LuCdNzWTj3aeAyc6FeKNNz93Fhork3uCtwu9gSUVWtuk",
+      "type": "token"
+     }
+    },
+    "quote_token": {
+     "data": {
+      "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "type": "token"
+     }
+    },
+    "dex": {
+     "data": {
+      "id": "meteora",
+      "type": "dex"
+     }
+    }
+   }
+  }
+ }
+}

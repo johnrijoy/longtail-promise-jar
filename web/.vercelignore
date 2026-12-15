@@ -1,0 +1,8 @@
+# Option 2 in docs/HOSTING.md uploads this folder: keep caches, builds and env files out.
+data/cache/
+.next/
+node_modules/
+.env
+.env.*
+*.tsbuildinfo
+next-env.d.ts

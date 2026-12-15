@@ -1,0 +1,40 @@
+{
+ "endpoint": "/onchain/networks/solana/pools/Yr68tVoeABBL33bQyHfqtgyANjuGY5UCD8xk7Z3K8jnf",
+ "fetchedAt": "2026-12-11T09:00:00.000Z",
+ "sample": true,
+ "note": "MADE-UP sample data",
+ "data": {
+  "data": {
+   "id": "solana_Yr68tVoeABBL33bQyHfqtgyANjuGY5UCD8xk7Z3K8jnf",
+   "type": "pool",
+   "attributes": {
+    "address": "Yr68tVoeABBL33bQyHfqtgyANjuGY5UCD8xk7Z3K8jnf",
+    "name": "MOTH / SOL",
+    "pool_created_at": "2026-11-24T03:10:00Z",
+    "reserve_in_usd": "25000",
+    "base_token_price_usd": "0.0021",
+    "quote_token_price_usd": "180"
+   },
+   "relationships": {
+    "base_token": {
+     "data": {
+      "id": "solana_EBBt8UG27EsEN2MywsoTYMavbmDTNa49SAosRhN33d3L",
+      "type": "token"
+     }
+    },
+    "quote_token": {
+     "data": {
+      "id": "solana_So11111111111111111111111111111111111111112",
+      "type": "token"
+     }
+    },
+    "dex": {
+     "data": {
+      "id": "pumpswap",
+      "type": "dex"
+     }
+    }
+   }
+  }
+ }
+}

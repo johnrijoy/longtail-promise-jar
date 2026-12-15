@@ -1,0 +1,21 @@
+{
+  "name": "promise-jar-program",
+  "private": true,
+  "license": "MIT",
+  "description": "Program tests (local validator) and the devnet jar CLI. Build first: bash scripts/wsl-deploy.sh --no-deploy; see docs/DEPLOY.md.",
+  "scripts": {
+    "test:program": "tsx --test tests/promise_jar.test.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "jar": "tsx scripts/jar-cli.ts",
+    "demo-keys": "tsx scripts/demo-keys.ts"
+  },
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.31.1",
+    "@solana/web3.js": "^1.99.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

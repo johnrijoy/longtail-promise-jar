@@ -1,0 +1,30 @@
+{
+  "name": "promise-jar-web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "check-rules": "tsx scripts/check-rules.ts",
+    "keeper": "tsx scripts/keeper.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "make-sample-data": "tsx scripts/make-sample-data.ts"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^3.2.1",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

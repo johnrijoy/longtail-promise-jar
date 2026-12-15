@@ -1,0 +1,40 @@
+{
+ "endpoint": "/onchain/networks/solana/pools/csdutJfnhJrSVNARFF4827BWqS9jFhoMfDzXUjon45Lc",
+ "fetchedAt": "2026-12-11T09:00:00.000Z",
+ "sample": true,
+ "note": "MADE-UP sample data",
+ "data": {
+  "data": {
+   "id": "solana_csdutJfnhJrSVNARFF4827BWqS9jFhoMfDzXUjon45Lc",
+   "type": "pool",
+   "attributes": {
+    "address": "csdutJfnhJrSVNARFF4827BWqS9jFhoMfDzXUjon45Lc",
+    "name": "GLOW / SOL",
+    "pool_created_at": "2026-11-18T10:00:00Z",
+    "reserve_in_usd": "25000",
+    "base_token_price_usd": "0.0012",
+    "quote_token_price_usd": "180"
+   },
+   "relationships": {
+    "base_token": {
+     "data": {
+      "id": "solana_HSQ1nQEvKUjoBLAe5gvHbcyFhXVY3XYZGAZNJ5rfkaLR",
+      "type": "token"
+     }
+    },
+    "quote_token": {
+     "data": {
+      "id": "solana_So11111111111111111111111111111111111111112",
+      "type": "token"
+     }
+    },
+    "dex": {
+     "data": {
+      "id": "pump-fun",
+      "type": "dex"
+     }
+    }
+   }
+  }
+ }
+}

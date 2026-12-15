@@ -1,0 +1,21 @@
+[package]
+name = "promise_jar"
+version = "0.1.0"
+description = "Promise Jar: a witnessed promise with a devnet stake"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "promise_jar"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build"]
+
+[dependencies]
+anchor-lang = "0.31.1"

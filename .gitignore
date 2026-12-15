@@ -1,0 +1,36 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*keypair*.json
+id.json
+
+# deps / builds
+node_modules/
+.next/
+dist/
+build/
+out/
+target/
+.anchor/
+test-ledger/
+__pycache__/
+.venv/
+
+# misc
+.DS_Store
+Thumbs.db
+*.log
+.vercel/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# CoinGecko response cache (may hold real wallets' data; curated demo data goes in web/data/demo/)
+web/data/cache/
+web/next-env.d.ts
+*.tsbuildinfo
+
+# Devnet jar CLI state (promise records, jar ids) and program keypair backups
+.data/
