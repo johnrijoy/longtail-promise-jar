@@ -2,7 +2,7 @@
 
 > Make a crypto promise to a friend. Your wallet keeps the receipts. Break it, and your friend gets the jar.
 
-**Track:** Consumer Apps · **Hackathon:** Long Tail (CoinGecko × Superteam, Solana) · **Live demo:** _TBD_ · **Demo video:** _TBD_ · **Program (devnet):** [`7GZuaH…`](https://explorer.solana.com/address/7GZuaHF3RGkQvMCkXGD9SCqJFoWf1YEU4psf9toxT2Y1?cluster=devnet)
+**Track:** Consumer Apps · **Hackathon:** Long Tail (CoinGecko × Superteam, Solana) · **Live demo:** https://longtail-promise-jar.vercel.app · **Demo video:** _TBD_ · **Program (devnet):** [`7GZuaH…`](https://explorer.solana.com/address/7GZuaHF3RGkQvMCkXGD9SCqJFoWf1YEU4psf9toxT2Y1?cluster=devnet)
 
 ## Judges: 90 seconds
 | | |

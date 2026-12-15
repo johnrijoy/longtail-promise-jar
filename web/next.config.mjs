@@ -13,6 +13,8 @@ const nextConfig = {
   devIndicators: false, // keeps the dev badge out of screenshots
   // The repo root has its own package-lock.json (program tests); the web app is this folder.
   outputFileTracingRoot: fileURLToPath(new URL(".", import.meta.url)),
+  // The sample wallet's files are read with a runtime path, so tracing must be told to bundle them.
+  outputFileTracingIncludes: { "/api/**": ["./data/demo/**"] },
 };
 
 export default nextConfig;
